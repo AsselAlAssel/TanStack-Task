@@ -1,10 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
 import { toggleCart } from "../../store";
+import { useCartItems } from "../../hooks/useCart";
 
 export function useCartDrawer() {
   const dispatch = useDispatch();
   const open = useSelector((s) => s.ui.cartOpen);
-  const ids = useSelector((s) => s.cart.ids);
+  const { items, isLoading } = useCartItems();
 
-  return { open, ids, handleClose: () => dispatch(toggleCart()) };
+  return { open, items, isLoading, handleClose: () => dispatch(toggleCart()) };
 }

@@ -18,6 +18,7 @@ const uiSlice = createSlice({
 });
 
 // Logged-in user (no password). Lives in memory only: a refresh logs out.
+// The cart is server data, so it is NOT here: see hooks/useCart.js.
 const authSlice = createSlice({
   name: "auth",
   initialState: { user: null },
@@ -31,33 +32,12 @@ const authSlice = createSlice({
   },
 });
 
-// Only product ids live here. Names and prices come from React Query.
-const cartSlice = createSlice({
-  name: "cart",
-  initialState: { ids: [] },
-  reducers: {
-    addToCart(state, { payload }) {
-      if (!state.ids.includes(payload)) state.ids.push(payload);
-    },
-    removeFromCart(state, { payload }) {
-      state.ids = state.ids.filter((id) => id !== payload);
-    },
-  },
-  extraReducers: (builder) => {
-    builder.addCase(authSlice.actions.logout, (state) => {
-      state.ids = [];
-    });
-  },
-});
-
 export const { toggleCart, openLoginPrompt, closeLoginPrompt } = uiSlice.actions;
 export const { login, logout } = authSlice.actions;
-export const { addToCart, removeFromCart } = cartSlice.actions;
 
 export const store = configureStore({
   reducer: {
     ui: uiSlice.reducer,
     auth: authSlice.reducer,
-    cart: cartSlice.reducer,
   },
 });

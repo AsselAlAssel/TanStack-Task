@@ -1,7 +1,7 @@
 import { useCartItem } from "./useCartItem";
 
-export default function CartItem({ id }) {
-  const { product, handleRemove } = useCartItem(id);
+export default function CartItem({ item }) {
+  const { product, handleRemove } = useCartItem(item);
 
   return (
     <li className="cart-item">

@@ -2,7 +2,7 @@ import CartItem from "../CartItem";
 import { useCartDrawer } from "./useCartDrawer";
 
 export default function CartDrawer() {
-  const { open, ids, handleClose } = useCartDrawer();
+  const { open, items, isLoading, handleClose } = useCartDrawer();
 
   if (!open) return null;
 
@@ -12,12 +12,14 @@ export default function CartDrawer() {
         <h2>Cart</h2>
         <button onClick={handleClose}>Close</button>
       </div>
-      {ids.length === 0 ? (
+      {isLoading ? (
+        <p className="muted">Loading...</p>
+      ) : items.length === 0 ? (
         <p className="muted">Your cart is empty.</p>
       ) : (
         <ul>
-          {ids.map((id) => (
-            <CartItem key={id} id={id} />
+          {items.map((item) => (
+            <CartItem key={item.id} item={item} />
           ))}
         </ul>
       )}
