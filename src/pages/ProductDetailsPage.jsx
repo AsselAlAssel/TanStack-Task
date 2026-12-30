@@ -1,4 +1,6 @@
 import { useRef } from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../store";
 import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
@@ -6,6 +8,7 @@ import { api } from "../api/client";
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const queryClient = useQueryClient();
+  const dispatch = useDispatch();
   const dialogRef = useRef(null);
 
   const { data: product, isPending, isError } = useQuery({
@@ -48,7 +51,8 @@ export default function ProductDetailsPage() {
       {updatePrice.isError && (
         <p className="error">Save failed, price restored.</p>
       )}
-      <button onClick={() => dialogRef.current.showModal()}>Edit price</button>
+      <button onClick={() => dialogRef.current.showModal()}>Edit price</button>{" "}
+      <button onClick={() => dispatch(addToCart(product.id))}>Add to cart</button>
       <dialog ref={dialogRef}>
         <form
           method="dialog"
