@@ -1,16 +1,19 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { api } from "../api/client";
 import ProductCard from "../components/ProductCard";
 
-// Starter version: it works, but it has no loading state, no error state,
-// and the search box does nothing yet. Your TASK.md says what to change.
 export default function ProductsPage() {
-  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const filters = { q: search, category: category || undefined };
 
-  useEffect(() => {
-    api.get("/products").then((res) => setProducts(res.data));
-  }, []);
+  const { data: products = [], isFetching } = useQuery({
+    queryKey: ["products", filters],
+    queryFn: () =>
+      api.get("/products", { params: filters }).then((res) => res.data),
+    placeholderData: keepPreviousData, // keep old list until the new one arrives
+  });
 
   return (
     <section>
@@ -20,6 +23,15 @@ export default function ProductsPage() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+      <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <option value="">All categories</option>
+        {["Keyboards", "Mice", "Monitors", "Headphones"].map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+      {isFetching && <span> Loading...</span>}
       <div className="grid">
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />
