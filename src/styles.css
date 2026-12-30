@@ -1,15 +1,81 @@
+/* ---------- Design tokens: change the look of the whole app here ---------- */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1d2330;
+  --muted: #6b7280;
+  --border: #dde1e7;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #b42318;
+  --radius: 8px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Base ---------- */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #1d2330; }
-.layout { max-width: 1000px; margin: 0 auto; padding: 16px; }
-.nav { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #dde1e7; margin-bottom: 16px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
-.card { background: #fff; border: 1px solid #dde1e7; border-radius: 8px; padding: 12px; }
-.muted { color: #6b7280; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
+h2, h3 { margin: 0 0 8px; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
 .price { font-weight: 600; }
+.error { color: var(--danger); }
+
+/* ---------- Form controls ---------- */
+input, select, button, .btn { padding: 8px 12px; font: inherit; border-radius: var(--radius); }
+input, select { border: 1px solid var(--border); background: var(--surface); }
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+button, .btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-block;
+}
+button:hover, .btn:hover { background: var(--bg); text-decoration: none; }
+button.primary, .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.primary:hover, .btn.primary:hover { background: var(--primary-hover); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* Stacked buttons, each one full width */
+.actions.block { flex-direction: column; align-items: stretch; }
+.actions.block > * { width: 100%; text-align: center; }
+
+/* ---------- Layout ---------- */
+.layout { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.nav { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.card p { margin: 4px 0; }
+.card .actions { margin-top: 8px; }
+
+/* ---------- Forms ---------- */
 .form { display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
-input, button { padding: 8px; font: inherit; }
-.error { color: #b42318; }
-.drawer { position: fixed; top: 0; right: 0; width: 320px; height: 100%; background: #fff; border-left: 1px solid #dde1e7; padding: 16px; box-shadow: -4px 0 12px rgba(0,0,0,.08); overflow-y: auto; }
-.drawer-head { display: flex; justify-content: space-between; align-items: center; }
-.drawer ul { list-style: none; padding: 0; }
-.cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eef0f3; }
+
+/* Login / signup: centered card */
+.auth { max-width: 380px; margin: 48px auto; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.auth h1 { text-align: center; }
+.auth .form { max-width: none; }
+.auth-switch { text-align: center; margin: 16px 0 0; }
+.form label { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Native dialog (edit price) ---------- */
+dialog { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+
+/* ---------- Cart drawer (right side) ---------- */
+.drawer { position: fixed; top: 0; right: 0; width: 320px; max-width: 100%; height: 100%; background: var(--surface); border-left: 1px solid var(--border); padding: 16px; box-shadow: var(--shadow); overflow-y: auto; z-index: 10; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.drawer ul { list-style: none; padding: 0; margin: 0; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--bg); }
+
+/* ---------- "Login required" popup ---------- */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.modal { background: var(--surface); border-radius: var(--radius); padding: 20px; width: 320px; max-width: 90%; box-shadow: var(--shadow); }
+.modal p { margin: 0 0 16px; }
